@@ -193,3 +193,4 @@ body{background-color:color-mix(in srgb,var(--tint,var(--butter)) 65%,var(--butt
 [data-page=work] .paper{border-left:14px solid #b97f45;border-radius:4px 16px 16px 4px}
 [data-page=care] .paper{border:2px dashed #2fae99;border-radius:36px}
 [data-page=vision]{--tint:#ffa6d9}
+.paper .goal textarea{min-height:0;background:none;line-height:1.6;padding:4px 0}
