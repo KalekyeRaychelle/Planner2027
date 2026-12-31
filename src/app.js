@@ -1,6 +1,5 @@
-
-const CATS={mental:'Mental',physical:'Physical',financial:'Financial',social:'Social',romance:'Romance',travel:'Travel',birthday:'My Birthday'};
-const NAMES={motto:'My Motto',forward:'What to Carry Forward',goals:'General Goals',year:'Across the Year',...CATS,months:'Monthly Reflections',jar:'The Jar & The Coffin',letter:'A Letter to Myself',favourites:'My Favourites',firsts:'My Firsts'};
+const CATS={mental:'Mental',physical:'Physical',financial:'Financial',social:'Social',romance:'Romance',travel:'Travel',work:'Work & Education',care:'Self Care',birthday:'My Birthday'};
+const NAMES={motto:'My Motto',vision:'Vision Board',forward:'What to Carry Forward',goals:'General Goals',year:'Across the Year',...CATS,months:'Monthly Reflections',jar:'The Jar & The Coffin',letter:'A Letter to Myself',favourites:'My Favourites',firsts:'My Firsts'};
 const PERIODS=[{id:'p1',name:'January – April'},{id:'p2',name:'May – August'},{id:'p3',name:'September – December'}];
 const $=s=>document.querySelector(s),app=$('#app');
 let downloads,url,api,data={},col,assets,ready=false,later=false;
@@ -52,7 +51,7 @@ function view(keys,i){const d=el('dialog'),img=el('img',{alt:'Your photo'}),cap=
   d.onkeydown=e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)};
   d.onclose=()=>d.remove();document.body.append(d);show(i);d.showModal()}
 function gallery(slot){const keys=pics(slot);if(!assets||!keys.length)return el('div',{className:'gal'});
-  const mode=val('l_'+slot,['social','romance','travel','birthday'].includes(slot)?'collage':'grid');
+  const mode=val('l_'+slot,['vision','social','romance','travel','birthday'].includes(slot)?'collage':'grid');
   const tools=el('div',{className:'tools'},...(keys.length>1?Object.entries(LAYOUTS).map(([id,t])=>el('button',{textContent:t,'aria-pressed':String(id===mode),onclick:()=>{save('l_'+slot,{v:id});render()}})):[]),
     el('button',{textContent:editing?'Done':'Edit photos',onclick:()=>{editing=!editing;render()}}));
   const move=(i,d)=>{const k=keys[i],o=keys[i+d];if(!o)return;const a=order(k),b=order(o);change(k,{n:b});change(o,{n:a});render()};
@@ -175,7 +174,7 @@ const leave=()=>el('button',{className:'dl',title:'Sign out','aria-label':'Sign 
 function render(enter){if(!ready)return;later=false;
   const [page,view_]=(location.hash.slice(1)||'start').split('-');
   const y=scrollY;app.textContent='';
-  const here=NAMES[page]?page:'start';slotNow=here==='start'?'landing':['motto','forward','favourites'].includes(page)||(CATS[page]&&view_!=='goals')?page:null;
+  const here=NAMES[page]?page:'start';slotNow=here==='start'?'landing':['motto','vision','forward','favourites'].includes(page)||(CATS[page]&&view_!=='goals')?page:null;
   const month=view_?+view_:(new Date().getFullYear()===2027?new Date().getMonth():0);if(page==='months')slotNow=locked(month)?null:'m'+month;document.body.dataset.page=here;
   const back=data['b_'+here];if(back&&here!=='start'){const wash='color-mix(in srgb,var(--butter) 45%,transparent)';app.append(el('div',{className:'bg',style:`background-image:linear-gradient(${wash},${wash}),url(${url(back.a)})`}))}
   if(!NAMES[page]){
@@ -190,6 +189,7 @@ function render(enter){if(!ready)return;later=false;
     for(const id in NAMES){if(id==='mental'||id==='months')nav.append(el('hr'));nav.append(link(id,val('h_'+id)||NAMES[id]))}
     const main=el('main',{},backdrop(page,slotNow),heading(page,NAMES[page]),el('div',{className:'dots'}));
     if(page==='motto')main.append(el('div',{className:'motto serif'},field('motto','Add your motto')),el('div',{className:'paper'},field('motto_note','Write something…')),gallery('motto'));
+    else if(page==='vision')main.append(el('p',{className:'quiet',textContent:pics('vision').length?'':'Use “Add photos” to start your board.'}),gallery('vision'));
     else if(page==='forward')main.append(forwardList(),gallery('forward'));
     else if(page==='goals')main.append(el('div',{className:'paper'},goals('general')));
     else if(page==='year')main.append(year());
